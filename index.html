@@ -51,15 +51,33 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line2);font-s
     <span class="pill">PHP 8, no framework</span><span class="pill">MariaDB / SQLite</span><span class="pill">Vanilla JS SPA</span><span class="pill">Built with Claude Code</span><span class="pill">Aug – Nov 2026</span>
   </div>
 
-  <h2>Numbers</h2>
-  <div class="stats">
-    <div class="stat"><b>887 / 1,541</b><span>ERP commits by me, team of two</span></div>
-    <div class="stat"><b>86</b><span>ERP tables from 137 migrations</span></div>
-    <div class="stat"><b>286</b><span>ERP API routes in one route table</span></div>
-    <div class="stat"><b>1,931</b><span>HRIS test assertions passing, 0 failures</span></div>
-    <div class="stat"><b>372 / 482</b><span>HRIS commits with Claude Code co-author tag</span></div>
+  <h2>Problem → outcome</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="tag">What the data showed</div>
+      <h3>Where money and time leaked</h3>
+      <ul>
+        <li>A local delivery fee was recorded on 4 of 15 delivery notes and never billed</li>
+        <li>WhatsApp billing messages stopped on 16 Sep; by 30 Sep, 89 had failed and nobody had noticed</li>
+        <li>One customer had six different freight prices in 30 days, so a fixed price per customer would bill wrong amounts</li>
+        <li>84 of 479 marking codes carried more than one goods category, so category belongs to each shipment, not each customer</li>
+        <li>Of the container sheet's 36 columns, only 7 came from the warehouse agent's export; the rest were typed by hand</li>
+      </ul>
+      <a class="go" href="https://github.com/chunandika90/freight-erp-hris-case-study/blob/main/PROBLEM-DISCOVERY.md">How the problems were found</a>
+    </div>
+    <div class="card">
+      <div class="tag">What changed</div>
+      <h3>Outcomes</h3>
+      <ul>
+        <li><b>Invoice:</b> 5–10 minutes of re-typing → under 5 minutes</li>
+        <li><b>"Where are my goods?":</b> only a few people could answer from one sheet → any of the 10–20 users can look it up, and customers have a tracking portal</li>
+        <li><b>Payroll:</b> paid hosted service → one click to calculate, about one day to check</li>
+        <li><b>Cost:</b> payroll service at about IDR 15–18 million a year → about IDR 5 million one-off build</li>
+      </ul>
+      <p class="note" style="margin-top:12px">My own estimates from daily use, December 2026. The README lists how each one would be measured.</p>
+      <a class="go" href="https://github.com/chunandika90/freight-erp-hris-case-study/blob/main/README.md#outcomes">Outcomes and how to measure</a>
+    </div>
   </div>
-  <p class="note">Figures come from the private repositories' READMEs and local test runs on 1 December 2026. Details and sources in the README.</p>
 
   <h2>How the <span>business</span> works</h2>
   <div class="flow">
@@ -113,6 +131,17 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line2);font-s
     <figure class="phone"><img src="hris/screenshots/mobile-face-enrolment.png" alt="Face enrolment on a phone" width="780" height="1688" loading="lazy"><figcaption>Face enrolment before the first check-in</figcaption></figure>
   </div>
   <p class="note">All screenshots come from local demo databases with made-up names and amounts. Brand marks and real first names were painted over.</p>
+
+  <h2>Engineering numbers</h2>
+  <div class="stats">
+    <div class="stat"><b>887 / 1,541</b><span>ERP commits by me, team of two</span></div>
+    <div class="stat"><b>86</b><span>ERP tables from 137 migrations</span></div>
+    <div class="stat"><b>286</b><span>ERP API routes in one route table</span></div>
+    <div class="stat"><b>1,931</b><span>HRIS test assertions passing, 0 failures</span></div>
+    <div class="stat"><b>372 / 482</b><span>HRIS commits with Claude Code co-author tag</span></div>
+  </div>
+  <p class="note">Figures come from the private repositories' READMEs and local test runs on 1 December 2026. Details and sources in the README.</p>
+
 
   <footer><span>Application code and data stay private. <a href="https://github.com/chunandika90/freight-erp-hris-case-study#readme">README</a></span><span><a href="https://github.com/chunandika90/freight-erp-hris-case-study">Repository on GitHub</a></span></footer>
 </main>
