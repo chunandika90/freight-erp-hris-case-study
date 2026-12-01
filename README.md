@@ -23,6 +23,17 @@ A shipment passes through many hands: customer service closes the deal, marketin
 
 Payroll had a similar gap. Attendance was exported every month and matched to salaries with spreadsheet lookups, and salary rules lived in cell formulas. Payroll itself ran on a hosted payroll service. The HRIS replaced that service with one web app that keeps attendance, requests and salary rules in the same database.
 
+## Outcomes
+
+Owner's estimates as of December 2026, from day-to-day use. They are not measured from system logs; the "how to measure" column says what would confirm each one.
+
+| System | Before | After | How to measure |
+|---|---|---|---|
+| ERP: making one invoice | 5–10 minutes, mostly re-typing goods and payments from sheets | under 5 minutes | time from "receipts arrived" to invoice sent, from invoice timestamps |
+| ERP: "where are my goods?" | only the few people who knew the right Google Sheet could answer | any user (10–20 active users, 4–5 per division) can look up a shipment; customers have a tracking portal | count of tracking lookups per week vs WhatsApp status questions |
+| HRIS: payroll close | a paid hosted payroll service | one click to calculate, about one day to check, then ready to pay out | days from period end to payout |
+| HRIS: cost | hosted payroll service at about IDR 15–18 million a year | about IDR 5 million one-off to build, no subscription | yearly invoices before vs hosting cost after |
+
 ## How the business works
 
 The company sells door-to-door LCL cargo (less than container load: many customers share one container) from China to Indonesia, plus air freight and a purchasing service. In short:
