@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight ERP and HRIS</title>
+<meta name="description" content="Case study of two private systems built for a sea and air cargo company: a freight ERP and an HRIS.">
+<style>
+:root{--bg:#0d0f14;--card:#151925;--line:#2a3142;--line2:#232a3a;--text:#e9ecf2;--soft:#cdd3de;--muted:#9aa3b2;--dim:#6c7586;--accent:#ff7a3d;--accent2:#ff9d6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 16px 40px}
+.kicker{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;font-weight:800;margin-top:12px;letter-spacing:-.02em}
+h1 span,h2 span{color:var(--accent)}
+.sub{font-size:18px;color:var(--muted);margin-top:16px;max-width:760px}
+h2{font-size:28px;font-weight:800;margin:56px 0 18px;letter-spacing:-.01em}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.stat{border-top:2px solid var(--line);padding-top:12px}
+.stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card .tag{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card h3{font-size:24px;font-weight:800;margin:6px 0 12px}
+.card li{list-style:none;font-size:15px;color:var(--soft);padding:9px 0;border-top:1px solid var(--line2)}
+.card li:first-child{border-top:0}
+.card a.go{display:inline-block;margin-top:16px;color:var(--bg);background:var(--accent);font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:15px}
+.flow{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;color:var(--soft)}
+.flow div:before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+.flow b{color:var(--text)}
+figure{margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.shots img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.phone{max-width:300px}
+p.note{font-size:14px;color:var(--muted);margin-top:14px;max-width:820px}
+a{color:var(--accent2)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line2);font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">Case study</div>
+  <h1>A freight ERP and an HRIS for a <span>China to Indonesia</span> cargo company</h1>
+  <p class="sub">Two private systems for one sea and air cargo business with about 30 staff. The ERP replaced hand-edited spreadsheets across the shipment chain. The HRIS replaced a hosted payroll service. No application code or real data is published here.</p>
+  <div class="pills">
+    <span class="pill">PHP 8, no framework</span><span class="pill">MariaDB / SQLite</span><span class="pill">Vanilla JS SPA</span><span class="pill">Built with Claude Code</span><span class="pill">Aug – Nov 2026</span>
+  </div>
+
+  <h2>Numbers</h2>
+  <div class="stats">
+    <div class="stat"><b>887 / 1,541</b><span>ERP commits by me, team of two</span></div>
+    <div class="stat"><b>86</b><span>ERP tables from 137 migrations</span></div>
+    <div class="stat"><b>286</b><span>ERP API routes in one route table</span></div>
+    <div class="stat"><b>1,931</b><span>HRIS test assertions passing, 0 failures</span></div>
+    <div class="stat"><b>372 / 482</b><span>HRIS commits with Claude Code co-author tag</span></div>
+  </div>
+  <p class="note">Figures come from the private repositories' READMEs and local test runs on 1 December 2026. Details and sources in the README.</p>
+
+  <h2>How the <span>business</span> works</h2>
+  <div class="flow">
+    <div><b>Marking code.</b> Each customer gets a label written on every carton so the China warehouse knows whose goods they are.</div>
+    <div><b>Receiving.</b> Agent warehouses in China log each arrival as a receipt: cartons, CBM, weight, photos.</div>
+    <div><b>Consolidation.</b> Receipts from many customers share one container (LCL), loaded near 68 CBM.</div>
+    <div><b>Customs and shipping.</b> A packing list with goods value per container, then Loading, Departed, Arrived, Customs, Complete.</div>
+    <div><b>Billing.</b> Per CBM with an overweight surcharge; air freight per chargeable kg. CASH or terms up to 30 days.</div>
+    <div><b>Last mile.</b> A delivery note releases goods: company truck, onward forwarder, van rental or pickup, with photo proof.</div>
+  </div>
+
+  <h2>The two systems</h2>
+  <div class="cols">
+    <div class="card">
+      <div class="tag">Lead developer</div>
+      <h3>Freight ERP</h3>
+      <ul>
+        <li>Warehouse receipts, containers, invoices, delivery notes in one database</li>
+        <li>Agent import with dedup and marking alias mapping</li>
+        <li>Invoices held until confirmation and unloading check</li>
+        <li>WhatsApp billing, Claude API for transfer receipts, client portal with push</li>
+      </ul>
+      <a class="go" href="https://github.com/chunandika90/freight-erp-hris-case-study/tree/main/erp">Read the ERP case study</a>
+    </div>
+    <div class="card">
+      <div class="tag">Built alone</div>
+      <h3>HRIS</h3>
+      <ul>
+        <li>Attendance by GPS radius and selfie matching, 17 suspicious-attendance flags</li>
+        <li>Leave, permission, reimbursement with approval chains</li>
+        <li>Salary components as formulas with test cases</li>
+        <li>Payroll per closing period, bank file, PDF payslips</li>
+      </ul>
+      <a class="go" href="https://github.com/chunandika90/freight-erp-hris-case-study/tree/main/hris">Read the HRIS case study</a>
+    </div>
+  </div>
+
+  <h2>ERP screens</h2>
+  <div class="shots">
+    <figure><img src="erp/screenshots/dash.jpg" alt="Owner dashboard with one card per division" width="1440" height="900" loading="lazy"><figcaption>Owner dashboard: one card per division with what is late</figcaption></figure>
+    <figure><img src="erp/screenshots/cont.jpg" alt="Container list with stages" width="1440" height="900" loading="lazy"><figcaption>Container list from Waiting to Complete</figcaption></figure>
+    <figure><img src="erp/screenshots/inv.jpg" alt="Invoice list for finance" width="1440" height="900" loading="lazy"><figcaption>Invoices and receivables, finance view</figcaption></figure>
+    <figure><img src="erp/screenshots/cms.jpg" alt="Container management sheet for marketing" width="1440" height="900" loading="lazy"><figcaption>Container management sheet, marketing view</figcaption></figure>
+  </div>
+
+  <h2>HRIS screens</h2>
+  <div class="shots">
+    <figure><img src="hris/screenshots/payroll.png" alt="Payroll run" width="1366" height="820" loading="lazy"><figcaption>Payroll run with traceable amounts</figcaption></figure>
+    <figure><img src="hris/screenshots/salary-components.png" alt="Salary components as formulas" width="1366" height="820" loading="lazy"><figcaption>Salary components written as formulas</figcaption></figure>
+    <figure><img src="hris/screenshots/work-locations.png" alt="Work locations with map and radius" width="1366" height="820" loading="lazy"><figcaption>Work locations with map and radius</figcaption></figure>
+    <figure class="phone"><img src="hris/screenshots/mobile-face-enrolment.png" alt="Face enrolment on a phone" width="780" height="1688" loading="lazy"><figcaption>Face enrolment before the first check-in</figcaption></figure>
+  </div>
+  <p class="note">All screenshots come from local demo databases with made-up names and amounts. Brand marks and real first names were painted over.</p>
+
+  <footer><span>Application code and data stay private. <a href="https://github.com/chunandika90/freight-erp-hris-case-study#readme">README</a></span><span><a href="https://github.com/chunandika90/freight-erp-hris-case-study">Repository on GitHub</a></span></footer>
+</main>
+</body>
+</html>
