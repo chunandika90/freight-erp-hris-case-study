@@ -199,6 +199,43 @@ Table and column names are translated to English here; the real ones are Indones
 - **Payslip PDF without a library.** The host has no Composer and a payslip is one A5 page, so the server writes the PDF objects directly.
 - **Zero-ops schema and backups.** Missing tables and columns are created on first use, and the database is copied before a new version serves its first request.
 
+## What I decided, what the agent did
+
+Five moments from commit messages and the repository's status notes. Employee names are removed. How the problems were found is in [PROBLEM-DISCOVERY.md](../PROBLEM-DISCOVERY.md).
+
+**9 Oct 2026: 45 menus cut to 28 for phase 1 (scope cut).**
+- Decision: switch 17 screens off for phase 1, among them loans, performance review, warning letters, announcements and anomaly detection. Switch them off, do not delete them.
+- Why: with every screen visible, people could not tell which ones were finished and opened each one to check. Switched-off screens keep running where payroll needs them (overtime rules), so phase 2 only needs the boxes ticked again.
+- Agent: built the "Active menus" settings screen with the reason under each menu. Testing showed that the phase 1 default turned off the settings screen itself, the only way back in, so that screen is now always on.
+- Source: commit 2026-10-09.
+
+**9 Oct 2026: no reference photo means flag, not reject (design changed).**
+- Situation: the selfie check rejected any check-in without a reference photo to compare against. No employee had one yet.
+- Decision: accept the check-in and mark it "needs review", with the reason and the fix (upload a reference photo) on the review screen. The other checks stay strict: a dark image, a blank frame and a check-in outside the radius are still rejected.
+- Why: on the first day of the trial every person would have been blocked, and the trial would have tested nothing.
+- Source: commit 2026-10-09.
+
+**16 Oct 2026: an old browser tab overwrote production data (production bug).**
+- What happened: a tab opened before an update kept saving the whole state with old code. It overwrote production data three times in one hour: an employee's change request twice and an attendance-group migration once.
+- Decision: the server refuses any save that does not carry the version marker it was based on, until the page is reloaded.
+- Why: the old code in that tab could not protect anything.
+- Follow-up on 20 Nov 2026: a newly registered employee vanished from the list 27 minutes later, on a save that did not include them. The server now refuses any save that drops an existing employee, except through the archive path, and logs the refusal.
+- Source: commits 2026-10-16 and 2026-11-20.
+
+**12 and 16 Nov 2026: the income tax base (requirement written by me, then changed).**
+- Requirement: my revision document of 12 Nov listed fixes from daily use. One was the PPh 21 base: gross pay plus the employer-paid part of social security. In chat I decided to leave the old-age savings and pension programmes (JHT and JP) out of it.
+- First rule, 12 Nov: the agent asked whether absence and late deductions lower the tax base. They did not by default; a switch could turn it on.
+- Change, 16 Nov: I compared the result with the payroll table the company already used and reversed the 12 Nov rule. Absence deductions now lower the base, as they do in that table. Holiday allowance and bonus are taxed. PPh 21 is computed last, after every other line. The new rule was checked against two rows of that table.
+- Agent: fixed a reported bug in the same pass. A pay line added after the run was frozen never got taxed, because a tax line of zero was not kept. It added tests for the base and the tax report.
+- Source: plan file 2026-11-12, status notes 2026-11-12 and 2026-11-16.
+
+**16 Nov 2026: faked GPS on check-in (risk I raised).**
+- My note: a check-in from outside the office area can be faked with the browser's GPS.
+- Decision: I approved the agent's proposal to score the signs and flag, not reject. Flags include no accuracy value, accuracy worse than 1 km, coordinates within 2 m of the office pin, identical coordinates on three earlier check-ins, a jump faster than 150 km/h, a stale or future GPS timestamp, and an IP that is not the office's. An office Wi-Fi IP can be set per location, with an optional strict mode that rejects.
+- Why: browser coordinates can be faked, so the server judges the signs instead of trusting the position. HR reviews a "suspicious attendance" report.
+- Agent: wrote the server checks, the report and tests. It left a note to check which IP production actually records before turning on strict mode, because the host may show its proxy address.
+- Source: status notes 2026-11-16.
+
 ## What I learned
 
 - **Put the security boundary on the server.** Hiding salary columns in the UI was not enough when the client saves the whole state; the filter and the restore-on-save had to live in PHP.

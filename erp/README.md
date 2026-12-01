@@ -223,6 +223,46 @@ Entity names are translated to English here; the real tables use Indonesian name
 - **Strict CSP.** `script-src 'self'` with no inline scripts; a test checks the tutorial pages too.
 - **Computed, not stored.** Deal closing, warehouse stock and "invoice ready to bill" are derived when read, so they cannot drift from the receipts they describe.
 
+## What I decided, what the agent did
+
+Five moments from the shared work journal and commit messages, after I joined on 9 Sep 2026. Customer codes, staff names and amounts tied to a customer are removed. How the problems were found is in [PROBLEM-DISCOVERY.md](../PROBLEM-DISCOVERY.md).
+
+**15 Sep 2026: FCL module put on hold (scope cut).**
+- Request: a new module for full container load and for internal finance, sent as a short note on 14 Sep.
+- Decision: hold it before writing any code.
+- Why: the note did not say how FCL is billed (per container or per CBM), which documents it needs, or whether "internal finance" meant cost per container or office cash.
+- Agent: wrote the four open questions into the pending list.
+- Source: commit 2026-09-15, pending list.
+
+**29 Sep and 12 Oct 2026: where the freight price comes from (design changed twice).**
+- Question: should a standing freight price per customer fill in a receipt that has none?
+- Decision on 29 Sep: show the customer price as a suggestion only, never lock it in. Production data showed one customer with six prices in 30 days, so an automatic default would bill wrong amounts.
+- Decision on 12 Oct: drop the customer and category fallbacks completely. A receipt with no freight price cannot be billed and stays "NOT DONE".
+- Why: the customer price had already left the form, but 36 customers still held old prices that showed in grey on screen and were used in billing.
+- Agent: checked production before the change (no invoiced receipt lacked a price, 41 receipts not yet invoiced did), changed the billing function and added tests.
+- Source: project journal 2026-09-29, commit 2026-10-12.
+
+**1 Oct 2026: delivery fees that were never billed (requirement written before code).**
+- Finding: the fee for delivering to the customer's address was recorded on 4 of 15 delivery notes in production and never billed. The invoice header already had a "local charges" field, and I kept the two apart: that field belongs to the freight bill, this fee belongs to the delivery note.
+- Decision: a separate delivery-fee invoice, with a flag on each note saying whether the company or the customer pays. A unique key in the database, not only a check in code, so one delivery note can never be billed twice. Fees the company pays are never sent to the customer. The 4 old notes were not backfilled; only notes completed after the release count.
+- Why: the fee was real money that no screen could bill.
+- Agent: wrote the plan into the journal and asked for approval before coding, then built the migration, screens and PDF, and 42 new checks.
+- Source: project journal 2026-10-01.
+
+**1 Oct 2026: correction on a part-paid invoice (proposal rejected, then redesigned).**
+- Finding: after release, the correction field was open on 5 production invoices. For part-paid ones, the screen offered a correction equal to the whole open balance, over Rp 100 million in one case. The agent flagged this and proposed a Rp 500,000 limit or owner-only approval.
+- Decision: no amount limit and no owner-only rule. The one rule stays: a correction must bring the balance to exactly zero, checked on the server. The journal records the decision without a longer reason.
+- Change the same afternoon: a correction no longer changes the invoice total or prints on the PDF. A negative correction means money returned. It is settled as its own refund or top-up record, and the receivables report reads it.
+- Source: project journal 2026-10-01.
+
+**1 Oct 2026: WhatsApp invoice blast billed customers twice (production bug).**
+- What happened: at 15:13 and 15:29 a blast of about 50 invoices for one container ran in a single request. The host cuts requests after about a minute without logging anything. The screen showed "invalid response", the list did not reload, and the next blast sent again to customers who already had their invoice. At least 8 customers received it more than once.
+- Fix one, live at 17:02: a check step that validates the whole selection without sending; sending in small parts; invoices already sent are skipped unless a resend is chosen; one blast at a time across users, behind a database lock; the list always reloads.
+- Fix two, live at 23:40: one message per request. A send with no readable answer from the gateway is stored as "uncertain", not "failed", because the message may have arrived. Retries skip it. The same loop now covers delivery notes and delivery-fee invoices, which still had the old long request.
+- Why: the remaining double-billing path was a timeout recorded as a failure and then sent again.
+- Agent: wrote both fixes and a fake gateway to test normal, slow (30 seconds) and silent answers. The second commit lists my request for a longer wait on the gateway plus two findings from code review.
+- Source: commits 2026-10-01, project journal 2026-10-01.
+
 ## What I learned
 
 - **Shared hosting sets the architecture.** One PHP process limit is shared by the ERP, the HRIS, webhooks and cron. A burst of HTTP 503 errors looked like a code bug and turned out to be that limit. The answer was measurement first: a process monitor per request, an error log with ids, and moving long work out of page requests.

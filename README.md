@@ -5,6 +5,8 @@ Two internal systems built for one company: a sea and air cargo business that co
 - [`erp/`](erp/README.md): ERP, CRM and freight system that replaced a set of hand-edited spreadsheets.
 - [`hris/`](hris/README.md): HR and payroll system that replaced a hosted payroll service.
 
+How the problems were found, what came first and what was left out: [PROBLEM-DISCOVERY.md](PROBLEM-DISCOVERY.md).
+
 ![Owner dashboard of the ERP, demo data](erp/screenshots/dash.jpg)
 
 ## At a glance
@@ -83,6 +85,7 @@ This repository holds no application code and no real data. Screenshots come fro
 
 | Path | Contents |
 |---|---|
+| `PROBLEM-DISCOVERY.md` | How the problems were found, what came first, what was not built |
 | `erp/README.md` | ERP: business flow, modules, architecture, data model, integrations, decisions, lessons |
 | `hris/README.md` | HRIS: modules, payroll engine, architecture, data model, decisions, lessons |
 | `erp/screenshots/`, `hris/screenshots/` | Screenshots from demo data |
